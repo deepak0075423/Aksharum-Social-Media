@@ -65,6 +65,7 @@
     return {
       id: a.getAttribute('data-id'),
       name: name,
+      short: a.getAttribute('data-short') || name, // shorter label for the share-dialog tiles
       url: a.href,
       icon: a.querySelector('.icon').innerHTML,
       // Wording; a card can override these with data-title / data-open / data-share-text (the Website card does)
@@ -109,7 +110,7 @@
     b.innerHTML = '<span class="icon" aria-hidden="true">' + ch.icon + '</span>';
     var label = document.createElement('span');
     label.className = 'pf-name';
-    label.textContent = ch.name;
+    label.textContent = ch.short;
     b.appendChild(label);
     el.platforms.appendChild(b);
   });
